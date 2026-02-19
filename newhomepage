@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sofia Financial — Client Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ========================
+   DESIGN SYSTEM
+======================== */
+
+:root {
+
+  --bg-main: #f9fafb;
+  --surface: #ffffff;
+  --surface-soft: #f2f4f7;
+
+  --primary: #5c3d7a;
+  --primary-soft: #ede8f3;
+
+  --accent: #6aabb0;
+  --action: #e05a6b;
+
+  --text-main: #1f2933;
+  --text-muted: #6b7280;
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.05);
+  --shadow-md: 0 12px 32px rgba(0,0,0,.08);
+
+}
+
+
+/* ========================
+   RESET
+======================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+
+}
+
+h1,h2,h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+}
+
+
+/* ========================
+   HEADER
+======================== */
+
+.header {
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,.88);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+
+  max-width: 1200px;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 18px 24px;
+
+}
+
+.logo {
+
+  font-size: 1.4rem;
+  color: var(--primary);
+  font-weight: 600;
+
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav {
+
+  display: flex;
+  gap: 28px;
+  align-items: center;
+
+}
+
+.nav a {
+
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: .9rem;
+  font-weight: 500;
+
+}
+
+.nav a:hover {
+  color: var(--primary);
+}
+
+.nav-cta {
+
+  background: var(--action);
+  color: white !important;
+
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: .75rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+
+}
+
+
+/* ========================
+   HERO
+======================== */
+
+.hero {
+
+  background:
+    radial-gradient(circle at top right, #7a5698, transparent 40%),
+    linear-gradient(135deg,#3e2655,#5c3d7a);
+
+  color: white;
+
+  padding: 96px 24px 80px;
+
+}
+
+.hero-inner {
+
+  max-width: 1200px;
+  margin: auto;
+
+}
+
+.hero h1 {
+
+  font-size: clamp(2.2rem,5vw,3.2rem);
+  margin-bottom: 14px;
+
+}
+
+.hero p {
+
+  max-width: 520px;
+  opacity: .85;
+  margin-bottom: 28px;
+
+}
+
+.hero-actions {
+
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+
+}
+
+
+/* ========================
+   BUTTONS
+======================== */
+
+.btn {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 22px;
+  border-radius: 999px;
+
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+
+  text-decoration: none;
+
+  transition: all .2s ease;
+
+}
+
+.btn-primary {
+
+  background: var(--action);
+  color: white;
+
+}
+
+.btn-primary:hover {
+  background: #c04458;
+}
+
+.btn-outline {
+
+  border: 2px solid rgba(255,255,255,.5);
+  color: white;
+
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,.1);
+}
+
+
+/* ========================
+   LAYOUT
+======================== */
+
+.container {
+
+  max-width: 1200px;
+  margin: auto;
+  padding: 64px 24px;
+
+}
+
+.section {
+
+  margin-bottom: 88px;
+
+}
+
+.section h2 {
+
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin-bottom: 14px;
+
+}
+
+.section-intro {
+
+  max-width: 520px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+
+}
+
+
+/* ========================
+   CARDS
+======================== */
+
+.card {
+
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 28px;
+
+  transition: transform .2s ease, box-shadow .2s ease;
+
+}
+
+.card:hover {
+
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(0,0,0,.1);
+
+}
+
+.grid {
+
+  display: grid;
+  gap: 22px;
+
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+}
+
+
+/* ========================
+   TEAM
+======================== */
+
+.team-photo {
+
+  width: 90px;
+  height: 90px;
+
+  border-radius: 50%;
+  margin-bottom: 14px;
+
+  object-fit: cover;
+
+}
+
+.team-name {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.team-role {
+  font-size: .75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 12px;
+}
+
+.team-contact {
+  font-size: .8rem;
+  color: var(--text-muted);
+}
+
+.team-contact a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+
+/* ========================
+   PORTALS
+======================== */
+
+.portal {
+
+  display: flex;
+  gap: 16px;
+  align-items: center;
+
+}
+
+.portal-icon {
+
+  width: 46px;
+  height: 46px;
+
+  border-radius: 12px;
+  background: var(--primary-soft);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 700;
+  color: var(--primary);
+
+}
+
+
+/* ========================
+   VIDEOS
+======================== */
+
+.video-thumb {
+
+  height: 120px;
+  border-radius: 12px;
+
+  background:
+    linear-gradient(135deg,#5c3d7a,#6aabb0);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 2rem;
+
+  margin-bottom: 14px;
+
+}
+
+
+/* ========================
+   FOOTER
+======================== */
+
+.footer {
+
+  background: #2b193d;
+  color: rgba(255,255,255,.6);
+
+  padding: 32px 24px;
+  text-align: center;
+
+}
+
+.footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+
+    <div class="logo">
+      Sofia <span>Financial</span>
+    </div>
+
+    <nav class="nav">
+
+      <a href="#contact">Contact</a>
+      <a href="#team">Team</a>
+      <a href="#portals">Portals</a>
+      <a href="#videos">Videos</a>
+
+      <a href="#" class="nav-cta">Book Meeting</a>
+
+    </nav>
+
+  </div>
+</header>
+
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="hero-inner">
+
+    <h1>Your Client Resource Hub</h1>
+
+    <p>
+      Everything you need in one secure, simple place —
+      scheduling, portals, documents, and support.
+    </p>
+
+    <div class="hero-actions">
+
+      <a href="#" class="btn btn-primary">Schedule Call</a>
+      <a href="#contact" class="btn btn-outline">Contact Us</a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- MAIN -->
+<main class="container">
+
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+
+  <h2>Contact & Office</h2>
+
+  <p class="section-intro">
+    Reach our team quickly and securely.
+  </p>
+
+  <div class="grid grid-2">
+
+    <div class="card">
+      <h3>Office</h3>
+      <p>1055 Westlakes Drive<br>Berwyn, PA</p>
+      <p>610-640-7641</p>
+    </div>
+
+    <div class="card">
+      <h3>Email</h3>
+      <p>sofia@sofiafinancial.com</p>
+      <p>Fastest response</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- TEAM -->
+<section id="team" class="section">
+
+  <h2>Meet Your Team</h2>
+
+  <div class="grid grid-4">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2" class="team-photo">
+      <div class="team-name">Stephanie McCullough</div>
+      <div class="team-role">CEO</div>
+      <div class="team-contact">
+        610-640-7641<br>
+        <a href="#">stephanie@sofiafinancial.com</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956" class="team-photo">
+      <div class="team-name">Janice Guinn</div>
+      <div class="team-role">Planner</div>
+      <div class="team-contact">
+        610-640-7626<br>
+        <a href="#">janice@sofiafinancial.com</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0" class="team-photo">
+      <div class="team-name">Fran Logue</div>
+      <div class="team-role">Operations</div>
+      <div class="team-contact">
+        610-640-7636<br>
+        <a href="#">fran@afmgplanning.com</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1614644147724-2d4785d69962" class="team-photo">
+      <div class="team-name">Terry Davis</div>
+      <div class="team-role">Client Associate</div>
+      <div class="team-contact">
+        610-640-7631<br>
+        <a href="#">terry@sofiafinancial.com</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PORTALS -->
+<section id="portals" class="section">
+
+  <h2>Your Portals</h2>
+
+  <div class="grid grid-3">
+
+    <div class="card portal">
+      <div class="portal-icon">F</div>
+      <div>
+        <strong>Fidelity</strong><br>
+        Investment Accounts
+      </div>
+    </div>
+
+    <div class="card portal">
+      <div class="portal-icon">O</div>
+      <div>
+        <strong>Orion</strong><br>
+        Reports & Docs
+      </div>
+    </div>
+
+    <div class="card portal">
+      <div class="portal-icon">S</div>
+      <div>
+        <strong>ShareFile</strong><br>
+        Secure Uploads
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- VIDEOS -->
+<section id="videos" class="section">
+
+  <h2>Video Library</h2>
+
+  <div class="grid grid-3">
+
+    <div class="card">
+      <div class="video-thumb">▶</div>
+      <strong>Reading Statements</strong><br>
+      <small>3 min</small>
+    </div>
+
+    <div class="card">
+      <div class="video-thumb">▶</div>
+      <strong>Performance Reports</strong><br>
+      <small>4 min</small>
+    </div>
+
+    <div class="card">
+      <div class="video-thumb">▶</div>
+      <strong>Uploading Files</strong><br>
+      <small>2 min</small>
+    </div>
+
+  </div>
+
+</section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  Questions? Email
+  <a href="mailto:sofia@sofiafinancial.com">sofia@sofiafinancial.com</a>
+  | Call 610-296-3393
+
+</footer>
+
+</body>
+</html>
